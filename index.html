@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Enrollment System</title>
+  <style>`
+  body{
+    backgroun-image: url('.vscode/pnhs.webp')
+    backgroun-repeat: no-repeat;
+    backgroun-size: cover;
+     backgroun-attachment: fixed;
+  }
+    /* General Styles */
+    body {
+      font-family: Arial, sans-serif;
+      background: #64b392;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: rgb(95, 92, 94);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      width: 350px;
+      text-align: center;
+    }
+    h2 {
+      color: #171718;
+      margin-top: 0;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #885e5e;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+    button {
+      background-color: #944369;
+      color: rgb(241, 248, 244);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    button:hover {
+      background-color: #b4b9b5;
+    }
+    .link {
+      color: #e9e9f0;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    #dashboard {
+      display: none;
+    }
+
+    /* Style anchor as button */
+    .btn-link {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #e7ebe8;
+      color: rgb(17, 16, 16);
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn-link:hover {
+      background-color: #745894;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Section -->
+  <div class="container" id="loginContainer">
+    <h2>Online Enrollment</h2>
+    <input type="text" id="loginUsername" placeholder="Student ID or Username" />
+    <input type="password" id="loginPassword" placeholder="Password" />
+    <button onclick="login()">Login</button>
+    <p>Don't have an account? <span class="link" onclick="showRegister()">Register here</span></p>
+  </div>
+
+  <!-- Register Section -->
+  <div class="container" id="registerContainer" style="display:none;">
+    <h2>Student Registration</h2>
+    <input type="text" id="regUsername" placeholder="Create Username or Student ID" />
+    <input type="password" id="regPassword" placeholder="Create Password" />
+    <button onclick="register()">Register</button>
+    <p>Already registered? <span class="link" onclick="showLogin()">Login here</span></p>
+  </div>
+
+  <!-- Dashboard Section -->
+  <div class="container" id="dashboard">
+    <h2>Welcome to Online Enrollment 🎓</h2>
+    <p id="welcomeUser"></p>
+    
+    <!-- Proper link styled as button -->
+    <a href="fillout.html" class="btn-link">Go to Enrollment Form</a>
+
+    <!-- Other buttons as links -->
+    <div style="margin-top: 15px;">
+      <a href="cours.html" class="btn-link">Courses Offerings</a><br>
+      <a href="viewen.html" class="btn-link">View Enrollment</a><br>
+      <a href="VERFY.html" class="btn-link">Verify Submited Document</a><br>
+      <a href="manage.html" class="btn-link">Manage Student record</a><br>
+       <a href="process.html" class="btn-link">Tuition Payment</a><br>
+        <a href="admin.html" class="btn-link">Tuition Payment</a><br>
+    </div>
+
+    <button onclick="logout()" style="margin-top: 20px;">Logout</button>
+  </div>
+
+  <script>
+    function showRegister() {
+      document.getElementById("loginContainer").style.display = "none";
+      document.getElementById("registerContainer").style.display = "block";
+    }
+
+    function showLogin() {
+      document.getElementById("registerContainer").style.display = "none";
+      document.getElementById("loginContainer").style.display = "block";
+    }
+
+    function register() {
+      let username = document.getElementById("regUsername").value.trim();
+      let password = document.getElementById("regPassword").value.trim();
+
+      if (username === "" || password === "") {
+        alert("Please fill in all fields!");
+        return;
+      }
+
+      if (localStorage.getItem(username)) {
+        alert("Username already exists!");
+      } else {
+        localStorage.setItem(username, password);
+        alert("Registration successful! You can now log in.");
+        showLogin();
+      }
+    }
+
+    function login() {
+      let username = document.getElementById("loginUsername").value.trim();
+      let password = document.getElementById("loginPassword").value.trim();
+      let storedPassword = localStorage.getItem(username);
+
+      if (!storedPassword) {
+        alert("User not found!");
+      } else if (storedPassword !== password) {
+        alert("Incorrect password!");
+      } else {
+        document.getElementById("loginContainer").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+        document.getElementById("welcomeUser").innerText = "Hello, " + username + "! You're now logged into the enrollment system.";
+      }
+    }
+
+    function logout() {
+      document.getElementById("dashboard").style.display = "none";
+      showLogin();
+    }
+  </script>
+
+</body>
+</html>

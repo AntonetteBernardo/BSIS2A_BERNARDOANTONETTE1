@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tuition Payment Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #68a074;
+      padding: 40px;
+    }
+    .container {
+      background-color: #585151;
+      padding: 30px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      border-radius: 8px;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background-color: #28a745;
+      color: white;
+      padding: 12px;
+      border: none;
+      margin-top: 20px;
+      width: 100%;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Tuition Payment Form</h2>
+    <form action="process_payment.php" method="POST">
+      <label for="studentId">Student ID:</label>
+      <input type="text" id="studentId" name="studentId" required>
+
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="program">Program/Course:</label>
+      <input type="text" id="program" name="program" required>
+
+      <label for="amount">Amount (USD):</label>
+      <input type="number" id="amount" name="amount" min="0" required>
+
+      <label for="paymentMethod">Payment Method:</label>
+      <select id="paymentMethod" name="paymentMethod" required>
+        <option value="">-- Select --</option>
+        <option value="gcash">Gcash</option>
+        <option value="paymaya">Paymaya</option>
+      </select>
+
+      <button type="submit">Pay Tuition</button>
+      <a href="natyoy"></a>
+    </form>
+  </div>
+</body>
+</html>

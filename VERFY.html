@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verify Submitted Documents</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #4b8f8b;
+    }
+    .container {
+      max-width: 500px;
+      background: rgb(119, 108, 108);
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    label {
+      display: block;
+      margin: 15px 0 5px;
+      font-weight: bold;
+    }
+    input[type="text"],
+    select,
+    input[type="file"] {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      background-color: #4caf50;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    .note {
+      font-size: 0.9em;
+      color: #666;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Verify Submitted Documents</h2>
+    <form action="/submit-verification" method="POST" enctype="multipart/form-data">
+      <label for="fullName">Full Name:</label>
+      <input type="text" id="fullName" name="fullName" placeholder="Your full name" required />
+
+      <label for="documentType">Document Type:</label>
+      <select id="documentType" name="documentType" required>
+        <option value="" disabled selected>Select document type</option>
+        <option value="passport">Passport</option>
+        <option value="idCard">ID Card</option>
+        <option value="driverLicense">Driver's License</option>
+        <option value="utilityBill">Utility Bill</option>
+        <option value="other">Other</option>
+      </select>
+
+      <label for="documentFile">Upload Document:</label>
+      <input type="file" id="documentFile" name="documentFile" accept=".pdf, .jpg, .jpeg, .png" required />
+      <div class="note">Accepted formats: PDF, JPG, PNG. Max size: 5MB</div>
+
+      <button type="submit">Submit for Verification</button>
+    </form>
+  </div>
+</body>
+</html>
